@@ -1,8 +1,8 @@
-rootProject.name = "MyApplication"
+rootProject.name = "BitChat"
 
 include(":androidApp")
 include(":shared")
-include(":desktopApp")
+
 
 pluginManagement {
     repositories {
