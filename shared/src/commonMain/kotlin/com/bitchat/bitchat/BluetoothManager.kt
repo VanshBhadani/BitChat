@@ -16,6 +16,7 @@ expect class BluetoothManager(context: Any) {
     fun startDiscovery()
     fun stopDiscovery()
     fun connect(device: BluetoothDevice)
+    fun disconnect()
     fun sendMessage(message: String)
     fun startServer()
     fun stopServer()

@@ -84,6 +84,10 @@ actual class BluetoothManager actual constructor(private val context: Any) {
         ConnectThread(device).start()
     }
 
+    actual fun disconnect() {
+        connectedThread?.cancel()
+    }
+
     actual fun sendMessage(message: String) {
         connectedThread?.write(message.toByteArray())
     }
@@ -93,7 +97,7 @@ actual class BluetoothManager actual constructor(private val context: Any) {
     }
 
     actual fun stopServer() {
-        connectedThread?.cancel()
+        // Not implemented
     }
 
     private inner class AcceptThread : Thread() {

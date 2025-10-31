@@ -46,6 +46,12 @@ actual class BluetoothManager actual constructor(context: Any) {
         centralManager.connectPeripheral(connectedPeripheral!!, null)
     }
 
+    actual fun disconnect() {
+        connectedPeripheral?.let {
+            centralManager.cancelPeripheralConnection(it)
+        }
+    }
+
     actual fun sendMessage(message: String) {
         val data = NSString.create(string = message).dataUsingEncoding(NSUTF8StringEncoding)
         connectedPeripheral?.let { peripheral ->

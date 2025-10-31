@@ -38,6 +38,10 @@ class MainViewModel(private val bluetoothManager: BluetoothManager) {
         bluetoothManager.connect(device)
     }
 
+    fun disconnect() {
+        bluetoothManager.disconnect()
+    }
+
     fun sendMessage(message: String) {
         bluetoothManager.sendMessage(message)
     }
